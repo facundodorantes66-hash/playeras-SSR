@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS playeras (
+    id SERIAL PRIMARY KEY,
+    tipo VARCHAR(80) NOT NULL,
+    material VARCHAR(80) NOT NULL,
+    color VARCHAR(50) NOT NULL,
+    talla VARCHAR(30) NOT NULL
+);

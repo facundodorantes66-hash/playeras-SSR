@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> T-shirts </title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 24px; background: #ffffff; color: #111111; }
+    h1, h2 { margin-top: 0; }
+    form.barra-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 24px; }
+    label { display: flex; flex-direction: column; font-size: 0.9rem; font-weight: bold; gap: 4px; }
+    input, select, button, a.enlace-btn { padding: 8px 12px; border: 1px solid #222222; font-size: 0.95rem; text-decoration: none; }
+    button, a.enlace-btn.primario { background: #111111; color: #ffffff; cursor: pointer; }
+    a.enlace-btn.secundario { background: #ffffff; color: #111111; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #cccccc; padding: 8px 10px; text-align: left; }
+    th { background: #f4f4f4; }
+    .acciones { display: flex; gap: 8px; align-items: center; }
+    .acciones form { margin: 0; }
+    .btn-sm { padding: 5px 10px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1> T-shirts </h1>
+
+  {% if playera_editar %}
+    <h2>Editar playera #{{ playera_editar.id }}</h2>
+    <form class="barra-form" action="/playeras/{{ playera_editar.id }}/editar" method="post">
+      <label>Tipo
+        <input type="text" name="tipo" value="{{ playera_editar.tipo }}" required />
+      </label>
+      <label>Material
+        <input type="text" name="material" value="{{ playera_editar.material }}" required />
+      </label>
+      <label>Color
+        <input type="text" name="color" value="{{ playera_editar.color }}" required />
+      </label>
+      <label>Talla
+        <select name="talla" required>
+          <option value="chica" {% if playera_editar.talla == "chica" %}selected{% endif %}>chica</option>
+          <option value="mediana" {% if playera_editar.talla == "mediana" %}selected{% endif %}>mediana</option>
+          <option value="grande" {% if playera_editar.talla == "grande" %}selected{% endif %}>grande</option>
+        </select>
+      </label>
+      <button type="submit">Actualizar playera</button>
+      <a class="enlace-btn secundario" href="/">Cancelar</a>
+    </form>
+  {% else %}
+    <h2></h2>
+    <form class="barra-form" action="/playeras" method="post">
+      <label>Tipo
+        <input type="text" name="tipo" value="playera" required />
+      </label>
+      <label>Material
+        <input type="text" name="material" placeholder="Ej. tela" required />
+      </label>
+      <label>Color
+        <input type="text" name="color" placeholder="Ej. rojo" required />
+      </label>
+      <label>Talla
+        <select name="talla" required>
+          <option value="chica">chica</option>
+          <option value="mediana">mediana</option>
+          <option value="grande">grande</option>
+        </select>
+      </label>
+      <button type="submit">Guardar playera</button>
+    </form>
+  {% endif %}
+
+  <h2>Catálogo de playeras</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Material</th>
+        <th>Color</th>
+        <th>Talla</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in playeras %}
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.tipo }}</td>
+          <td>{{ p.material }}</td>
+          <td>{{ p.color }}</td>
+          <td>{{ p.talla }}</td>
+          <td>
+            <div class="acciones">
+              <a class="enlace-btn secundario btn-sm" href="/?editar={{ p.id }}">Editar</a>
+              <form action="/playeras/{{ p.id }}/eliminar" method="post">
+                <button class="btn-sm" type="submit">Eliminar</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">Sin playeras registradas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
