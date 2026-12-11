@@ -13,7 +13,9 @@ def inicio(request: Request, editar: int | None = None):
 
     with get_connection() as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT id, tipo, material, color, talla, precio, cantidad FROM playeras ORDER BY id DESC;")
+            cur.execute(
+                "SELECT id, tipo, material, color, talla, precio, cantidad FROM playeras ORDER BY id DESC;"
+            )
             playeras = cur.fetchall()
 
             if editar is not None:
