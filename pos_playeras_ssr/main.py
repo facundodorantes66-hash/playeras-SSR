@@ -13,12 +13,12 @@ def inicio(request: Request, editar: int | None = None):
 
     with get_connection() as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT id, tipo, material, color, talla, precio FROM playeras ORDER BY id DESC;")
+            cur.execute("SELECT id, tipo, material, color, talla, precio, cantidad FROM playeras ORDER BY id DESC;")
             playeras = cur.fetchall()
 
             if editar is not None:
                 cur.execute(
-                    "SELECT id, tipo, material, color, talla, precio FROM playeras WHERE id = %s;",
+                    "SELECT id, tipo, material, color, talla, precio, cantidad FROM playeras WHERE id = %s;",
                     (editar,),
                 )
                 playera_editar = cur.fetchone()
@@ -40,15 +40,16 @@ def agregar_playera(
     color: str = Form(...),
     talla: str = Form(...),
     precio: float = Form(...),
+    cantidad: int = Form(...),
 ):
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 """
-                INSERT INTO playeras (tipo, material, color, talla, precio)
-                VALUES (%s, %s, %s, %s, %s);
+                INSERT INTO playeras (tipo, material, color, talla, precio, cantidad)
+                VALUES (%s, %s, %s, %s, %s, %s);
                 """,
-                (tipo.strip(), material.strip(), color.strip(), talla.strip(), precio),
+                (tipo.strip(), material.strip(), color.strip(), talla.strip(), precio, cantidad),
             )
         conn.commit()
     return RedirectResponse(url="/", status_code=303)
@@ -62,16 +63,17 @@ def editar_playera(
     color: str = Form(...),
     talla: str = Form(...),
     precio: float = Form(...),
+    cantidad: int = Form(...),
 ):
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 """
                 UPDATE playeras
-                SET tipo = %s, material = %s, color = %s, talla = %s, precio = %s
+                SET tipo = %s, material = %s, color = %s, talla = %s, precio = %s, cantidad = %s
                 WHERE id = %s;
                 """,
-                (tipo.strip(), material.strip(), color.strip(), talla.strip(), precio, playera_id),
+                (tipo.strip(), material.strip(), color.strip(), talla.strip(), precio, cantidad, playera_id),
             )
         conn.commit()
     return RedirectResponse(url="/", status_code=303)
